@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f2">
+  <meta name="description" content="A personal portfolio and resume. Replace the bracketed copy with your own details.">
+  <title>张文涵 — Portfolio</title>
+  <style>
+    @font-face{
+      font-family:Geist;
+      src:url("./assets/Geist-Thin.woff2") format("woff2");
+      font-style:normal;
+      font-weight:100;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"Noto Sans SC";
+      src:url("./assets/NotoSansSC-design.woff2") format("woff2");
+      font-style:normal;
+      font-weight:100 500;
+      font-display:swap;
+      unicode-range:U+3001,U+4E00,U+4E0D,U+4E0E,U+4E2A,U+4E60,U+4E86,U+4EAC,U+4EBA,U+4EC5,U+4EE3,U+4F0D,U+4F26,U+4F5C,U+4F60,U+516B,U+52A8,U+5317,U+534E,U+5386,U+54C1,U+56FD,U+56FE,U+58EB,U+5927,U+597D,U+5B66,U+5B9E,U+5C01,U+5C31,U+5DE5,U+5DEE,U+5DF1,U+5E73,U+5E8F,U+5E95,U+5F20,U+5F3A,U+5F71,U+5FEB,U+6211,U+6280,U+6295,U+62A5,U+6444,U+652F,U+6559,U+6587,U+65B0,U+662F,U+666F,U+6765,U+67E5,U+6D3B,U+6D77,U+6DB5,U+6E05,U+7231,U+7403,U+7531,U+7537,U+7684,U+770B,U+7855,U+7A0B,U+7BEE,U+7EB2,U+7ECF,U+7F51,U+8005,U+80B2,U+80CC,U+80FD,U+81EA,U+82F1,U+8868,U+8A00,U+8BA1,U+8BBE,U+8BFE,U+8DE8,U+8FD9,U+9053,U+95EE,U+95FB,U+961F,U+9645,U+9662,U+9762,U+9875,U+FF0C,U+FF1A,U+FF5C;
+    }
+    :root{color-scheme:light;--paper:#f4f4f2;--ink:#111;--muted:#777873;--line:#d8d8d3;--gutter:clamp(20px,2.5vw,36px);--ease:cubic-bezier(.2,.75,.25,1);font-family:Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:100;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:32px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    h1,h2,h3,h4,h5,h6,b,strong{font-weight:inherit}
+    img{display:block;max-width:100%}
+    .site-header{position:absolute;z-index:30;inset:0 0 auto;padding:18px var(--gutter)}
+    .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;gap:24px}
+    .brand{justify-self:start;color:#676862;font-size:16px;letter-spacing:-.025em}
+    .local-time{display:flex;align-items:center;gap:14px;color:#20211f;font-size:13px;white-space:nowrap}
+    .menu-button{justify-self:end;display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:94px;height:40px;padding:0 16px;border:0;border-radius:999px;background:#111;color:#fff;font-size:13px;cursor:pointer;transition:background .25s ease,transform .25s var(--ease)}
+    .menu-button:hover{background:#343431;transform:scale(1.03)}
+    .menu-icon{position:relative;width:15px;height:12px;display:inline-block}
+    .menu-icon::before,.menu-icon::after{content:"";position:absolute;right:0;width:15px;height:1.5px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease),width .35s ease}
+    .menu-icon::before{top:3px}.menu-icon::after{top:9px;width:10px}
+    .menu-button[aria-expanded="true"] .menu-icon::before{top:6px;transform:rotate(45deg)}
+    .menu-button[aria-expanded="true"] .menu-icon::after{top:6px;width:15px;transform:rotate(-45deg)}
+    .hero{
+      position:relative;
+      min-height:360px;
+      height:100vh;
+      height:100dvh;
+      overflow:hidden;
+      background:radial-gradient(ellipse at 56% 54%, #f4f4f5 0%, #f1f1f2 57%, #ededee 100%);
+      isolation:isolate;
+    }
+    .hero-portrait{
+      --portrait-tone:saturate(.70) contrast(.97);
+      --portrait-depth-angle:102deg;
+      position:absolute;
+      z-index:-1;
+      top:5%;
+      left:55%;
+      height:129%;
+      aspect-ratio:1672 / 941;
+      translate:-51.4% 0;
+      pointer-events:none;
+      animation:photo-in 1.25s var(--ease) both;
+    }
+    .hero-portrait img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+    }
+    .portrait-soft{
+      filter:blur(clamp(13px, 2.25vh, 23px)) var(--portrait-tone);
+      translate:clamp(2px, .45vh, 5px) 0;
+      mask-image:linear-gradient(var(--portrait-depth-angle), transparent 50%, #0002 53%, #000a 57%, #000 61%);
+    }
+    .portrait-detail{
+      filter:blur(clamp(3px, .72vh, 8px)) var(--portrait-tone);
+      mask-image:linear-gradient(var(--portrait-depth-angle), transparent 44%, #000 48% 57%, #0007 60%, transparent 64%);
+    }
+    .portrait-focus{
+      filter:var(--portrait-tone);
+      mask-image:linear-gradient(var(--portrait-depth-angle), #000 52%, #000c 55%, #0004 58%, transparent 61%);
+    }
+    .hero-title{
+      position:absolute;
+      z-index:2;
+      top:40%;
+      left:var(--gutter);
+      margin:0;
+      translate:0 -61%;
+      font-family:"Noto Sans SC",Geist,"PingFang SC","Microsoft YaHei",sans-serif;
+      font-size:clamp(2.1rem, 5.88vw, 5.32rem);
+      font-weight:100;
+      line-height:1.08;
+      letter-spacing:.085em;
+      white-space:nowrap;
+    }
+    .hero-greeting,.hero-name{display:block}
+    .hero-greeting{margin-bottom:.24em}
+    .hero-intro{position:absolute;z-index:2;top:27%;right:calc(var(--gutter) + .5vw);width:fit-content;max-width:min(335px,29vw);font-size:16px;line-height:1.7;letter-spacing:.035em;text-align:right}
+    .hero-intro p{margin:0}
+    .hero-intro .role{color:#171815}
+    .hero-intro .hero-traits{margin-top:.28em;font-size:.94em}
+    .hero-traits > span{display:block}
+    .hero-categories{position:absolute;z-index:2;right:var(--gutter);bottom:22px;left:var(--gutter);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .hero-categories span{font-size:11px;letter-spacing:.08em}
+    .hero-categories span:nth-child(2){text-align:center}
+    .hero-categories span:last-child{text-align:right}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .85s var(--ease)}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    .section{padding:clamp(88px,11vw,150px) var(--gutter)}
+    .section-inner{width:min(1440px,100%);margin:0 auto}
+    .section-kicker{color:var(--muted);font-size:12px;letter-spacing:.07em}
+    .services-heading h2,.about-title{margin:8px 0 0;font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.075em}
+    .design-works{padding-block:clamp(56px,7.5vw,108px)}
+    .design-heading{
+      margin:0 0 clamp(30px,4.1vw,60px);
+      font-size:clamp(2.15rem,5.1vw,4.8rem);
+      line-height:1.14;
+      letter-spacing:.045em;
+    }
+    .design-group + .design-group{margin-top:clamp(56px,7.5vw,106px)}
+    .poster-grid,.book-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:clamp(22px,3.2vw,46px) clamp(12px,1.7vw,25px);
+    }
+    .book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .book-grid--paired{grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);width:min(100%,1120px);margin-inline:auto}
+    .design-piece{min-width:0;margin:0}
+    .design-piece--wide{grid-column:1/-1;justify-self:center;width:min(100%,800px)}
+    .design-image{display:block;overflow:hidden;background:#eae8e4;outline-offset:4px}
+    .design-image img{width:100%;height:auto;transition:transform .3s var(--ease)}
+    .design-image:hover img{transform:scale(1.012)}
+    .design-image:focus-visible{outline:2px solid var(--ink)}
+    .book-grid .design-image{aspect-ratio:1.42}
+    .book-grid img{width:100%;height:100%;object-fit:contain}
+    .book-grid--paired .design-image{aspect-ratio:auto}
+    .book-grid--paired img{height:auto}
+    .services{padding-top:34px}
+    .services-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(46px,9vw,140px)}
+    .services-heading h2{margin-bottom:22px}
+    .services-heading p{max-width:390px;margin:0;color:#656660;font-size:17px;line-height:1.65}
+    .service-list{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-self:start}
+    .service-item{display:grid;grid-template-columns:36px 1fr;gap:11px;padding:15px 0;border-top:1px solid var(--line);font-size:15px}
+    .service-item:nth-child(7),.service-item:nth-child(8){border-bottom:1px solid var(--line)}
+    .service-number{color:#898a84;font-size:11px;letter-spacing:.04em}
+    .about{padding-top:clamp(78px,10vw,130px)}
+    .about-top{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(45px,10vw,160px);align-items:start}
+    .about-title{margin-top:0}
+    .about-copy{max-width:680px}
+    .about-copy .lead{margin:0 0 24px;font-size:clamp(26px,3.4vw,44px);line-height:1.17;letter-spacing:-.055em}
+    .about-copy p:last-child{max-width:560px;margin:0;color:#696a65;font-size:15px;line-height:1.75}
+    .about-bottom{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-top:58px;padding-top:28px;border-top:1px solid var(--line)}
+    .stats{display:flex;gap:clamp(34px,7vw,110px)}
+    .stat strong{display:block;font-size:clamp(34px,4.5vw,58px);line-height:1;letter-spacing:-.06em}
+    .stat span{display:block;margin-top:8px;color:#74756f;font-size:12px}
+    .cv-link{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 18px;border:1px solid #bfc0ba;border-radius:999px;font-size:13px;transition:background .2s ease,color .2s ease,border-color .2s ease}
+    .cv-link:hover{border-color:#111;background:#111;color:white}
+    .contact{padding-top:50px;padding-bottom:clamp(78px,10vw,130px)}
+    .contact-card{display:grid;grid-template-columns:1fr auto;align-items:end;gap:36px;padding:clamp(32px,6vw,80px);background:#e9e9e5}
+    .contact-card h2{max-width:780px;margin:9px 0 18px;font-size:clamp(42px,7vw,92px);line-height:.95;letter-spacing:-.08em}
+    .contact-card p{margin:0;color:#666761;font-size:17px}
+    .contact-button{display:inline-flex;align-items:center;justify-content:center;min-width:128px;min-height:48px;padding:0 20px;border-radius:999px;background:#111;color:white;font-size:13px;transition:background .2s ease,transform .2s var(--ease)}
+    .contact-button:hover{background:#393a36;transform:translateY(-2px)}
+    .footer{padding:32px var(--gutter) 24px;border-top:1px solid var(--line)}
+    .footer-inner{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:28px;width:min(1440px,100%);margin:0 auto}
+    .footer-name{font-size:16px}
+    .footer-tagline{max-width:250px;margin:8px 0 0;color:#767771;font-size:13px}
+    .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .footer-group{display:grid;gap:9px;align-content:start;font-size:13px}
+    .footer-group .label{margin-bottom:4px;color:#898a84;font-size:11px}
+    .footer-group a:hover{color:#777873}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;width:min(1440px,100%);margin:64px auto 0;padding-top:18px;border-top:1px solid var(--line);color:#7b7c76;font-size:11px}
+    .menu-panel{position:fixed;z-index:25;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:clamp(100px,13vh,150px) var(--gutter) 42px;background:#111;color:white;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s ease,visibility .35s ease,transform .45s var(--ease)}
+    .menu-panel.open{opacity:1;visibility:visible;transform:translateY(0)}
+    .menu-links{display:grid;align-content:start;gap:4px}
+    .menu-links a{width:max-content;font-size:clamp(48px,8vw,102px);line-height:1.05;letter-spacing:-.075em;opacity:.48;transition:opacity .2s ease,transform .35s var(--ease)}
+    .menu-links a:hover{opacity:1;transform:translateX(8px)}
+    .menu-links a[lang="zh-CN"]{font-size:clamp(2rem,5.6vw,5.25rem);letter-spacing:.025em}
+    .menu-info{display:grid;grid-template-columns:1fr 1fr;align-content:end;gap:32px;font-size:13px}
+    .menu-info h3{margin:0 0 12px;color:#8f908b;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    .menu-info a,.menu-info p{display:block;margin:0 0 8px;color:#f5f5f2}
+    .menu-note{grid-column:1/-1;max-width:320px;color:#8f908b!important}
+    @keyframes photo-in{from{opacity:.45;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+    @media(max-width:900px){
+      .hero-portrait{left:59%}
+      .hero-title{font-size:clamp(1.68rem, 5.1vw, 3.02rem)}
+      .hero-intro{top:clamp(82px, 16%, 145px);font-size:14px}
+      .services-layout,.about-top{grid-template-columns:1fr;gap:38px}
+      .services-heading{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end}
+      .services-heading h2{margin:8px 0 0}
+      .services-heading p{padding-bottom:4px}
+      .footer-inner{grid-template-columns:1fr 1.3fr}
+      .footer-tagline{max-width:300px}
+    }
+    @media(min-width:601px) and (max-width:900px) and (orientation:portrait){
+      .hero-title{top:18%;translate:none}
+    }
+    @media(max-width:1000px){
+      .poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:700px){
+      .book-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      :root{--gutter:20px}
+      .site-header{padding-top:14px}
+      .header-inner{grid-template-columns:1fr auto;gap:10px}
+      .brand{font-size:14px}
+      .local-time{display:none}
+      .menu-button{min-width:86px;height:38px}
+      .hero-portrait{left:98%}
+      .hero::after{
+        content:"";
+        position:absolute;
+        z-index:0;
+        inset:66% 0 0;
+        background:linear-gradient(90deg, #efeff0f7, #efeff0c9 44%, #efeff02e 76%, transparent);
+        mask-image:linear-gradient(transparent, #000 77%);
+        pointer-events:none;
+      }
+      .hero-title{top:18%;translate:none;font-size:clamp(1.47rem, 7.28vw, 2.66rem)}
+      .hero-intro{top:auto;right:auto;left:var(--gutter);bottom:112px;max-width:min(242px,68vw);font-size:13px;line-height:1.55;text-align:left}
+      .hero-categories{bottom:18px}
+      .section{padding:76px var(--gutter)}
+      .services-heading h2,.about-title{font-size:54px}
+      .design-works{padding-block:56px 70px}
+      .services{padding-top:18px}
+      .services-heading{grid-template-columns:1fr;gap:15px}
+      .services-heading p{font-size:15px}
+      .service-list{column-gap:18px}
+      .service-item{grid-template-columns:25px 1fr;gap:7px;font-size:13px}
+      .about-copy .lead{font-size:30px}
+      .about-copy p:last-child{font-size:14px}
+      .about-bottom{align-items:start;flex-direction:column;margin-top:38px}
+      .stats{width:100%;justify-content:space-between;gap:18px}
+      .stat strong{font-size:39px}
+      .stat span{font-size:11px}
+      .contact{padding-top:22px;padding-bottom:76px}
+      .contact-card{grid-template-columns:1fr;gap:24px;padding:28px 22px}
+      .contact-card h2{font-size:57px}
+      .contact-card p{font-size:15px}
+      .contact-button{justify-self:start}
+      .footer-inner{grid-template-columns:1fr;gap:28px}
+      .footer-links{gap:32px}
+      .footer-bottom{flex-direction:column;margin-top:36px}
+      .menu-panel{grid-template-columns:1fr;padding-top:108px;padding-bottom:24px}
+      .menu-links a{font-size:62px}
+      .menu-info{grid-template-columns:1fr 1fr;gap:18px;font-size:12px}
+      .menu-note{grid-column:1/-1}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" lang="zh-CN">个人网页</a>
+      <div class="local-time"><span lang="zh-CN">北京</span><time id="local-clock">--:--</time></div>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu-panel" id="menu-panel" aria-hidden="true" aria-label="Site menu">
+    <div class="menu-links">
+      <a href="#home">Home</a><a href="#work" lang="zh-CN">平面设计作品</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
+    <div class="menu-info">
+      <div><h3>Socials</h3><a href="#contact">[LinkedIn]</a><a href="#contact">[Instagram]</a><a href="#contact">[Other link]</a></div>
+      <div><h3>Local time</h3><p lang="zh-CN">北京</p><p id="menu-clock">--:--</p></div>
+      <p class="menu-note">[A short line about your work or what you are looking for.]</p>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home" aria-label="Portfolio introduction">
+      <div class="hero-portrait">
+        <img class="portrait-soft" src="./assets/hero-portrait.png" width="1672" height="941" alt="" aria-hidden="true">
+        <img class="portrait-detail" src="./assets/hero-portrait.png" width="1672" height="941" alt="" aria-hidden="true">
+        <img class="portrait-focus" src="./assets/hero-portrait.png" width="1672" height="941" alt="Portrait of the portfolio owner looking to the left">
+      </div>
+      <h1 class="hero-title" lang="zh-CN">
+        <span class="hero-greeting"><span lang="en">Hi</span>，我是</span>
+        <span class="hero-name">张文涵</span>
+      </h1>
+      <div class="hero-intro reveal" lang="zh-CN">
+        <p class="role">清华大学国际新闻硕士</p>
+        <p class="hero-traits">
+          <span><span lang="en">AI creator</span>｜设计爱好者</span>
+          <span>活动摄影｜<span lang="en">Lifelong Learner</span></span>
+        </p>
+      </div>
+      <div class="hero-categories" lang="zh-CN">
+        <span>教育背景</span><span>实习经历</span><span>个人技能</span>
+      </div>
+    </section>
+
+    <section class="section design-works" id="work" lang="zh-CN" aria-labelledby="work-title">
+      <div class="section-inner">
+        <h2 class="design-heading" id="work-title">平面设计作品</h2>
+
+        <section class="design-group" id="basketball-posters" aria-label="新闻学院男篮海报">
+          <div class="poster-grid">
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/poster-01.jpg" target="_blank" rel="noopener" aria-label="查看大图：这一球由你来投">
+                <img src="./assets/design/poster-01-thumb.jpg" width="810" height="1080" loading="lazy" decoding="async" alt="这一球由你来投">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/poster-02.jpg" target="_blank" rel="noopener" aria-label="查看大图：就差你了，快来">
+                <img src="./assets/design/poster-02-thumb.jpg" width="810" height="1080" loading="lazy" decoding="async" alt="就差你了，快来">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/poster-03.jpg" target="_blank" rel="noopener" aria-label="查看大图：你代表的不仅是自己">
+                <img src="./assets/design/poster-03-thumb.jpg" width="810" height="1080" loading="lazy" decoding="async" alt="你代表的不仅是自己">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/poster-04.jpg" target="_blank" rel="noopener" aria-label="查看大图：这是一支八强队伍">
+                <img src="./assets/design/poster-04-thumb.jpg" width="810" height="1080" loading="lazy" decoding="async" alt="这是一支八强队伍">
+              </a>
+            </figure>
+            <figure class="design-piece design-piece--wide">
+              <a class="design-image" href="./assets/design/poster-05.jpg" target="_blank" rel="noopener" aria-label="查看大图：新闻 VS 教工">
+                <img src="./assets/design/poster-05-thumb.jpg" width="1080" height="777" loading="lazy" decoding="async" alt="新闻 VS 教工">
+              </a>
+            </figure>
+          </div>
+        </section>
+
+        <section class="design-group" id="britain-book" aria-label="问道英伦">
+          <div class="book-grid">
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/britain-cover.jpg" target="_blank" rel="noopener" aria-label="查看大图：封面与封底">
+                <img src="./assets/design/britain-cover-thumb.jpg" width="1080" height="743" loading="lazy" decoding="async" alt="封面与封底">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/britain-preface.jpg" target="_blank" rel="noopener" aria-label="查看大图：序言跨页">
+                <img src="./assets/design/britain-preface-thumb.jpg" width="1080" height="743" loading="lazy" decoding="async" alt="序言跨页">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/britain-outline.jpg" target="_blank" rel="noopener" aria-label="查看大图：课程大纲跨页">
+                <img src="./assets/design/britain-outline-thumb.jpg" width="1080" height="803" loading="lazy" decoding="async" alt="课程大纲跨页">
+              </a>
+            </figure>
+          </div>
+        </section>
+
+        <section class="design-group" id="east-coast-book" aria-label="问道美东">
+          <div class="book-grid">
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/america-cover.jpg" target="_blank" rel="noopener" aria-label="查看大图：问道美东手册封面">
+                <img src="./assets/design/america-cover-thumb.jpg" width="1080" height="912" loading="lazy" decoding="async" alt="问道美东手册封面">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/america-instructions.jpg" target="_blank" rel="noopener" aria-label="查看大图：学员须知跨页">
+                <img src="./assets/design/america-instructions-thumb.jpg" width="1080" height="680" loading="lazy" decoding="async" alt="学员须知跨页">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/america-cities.jpg" target="_blank" rel="noopener" aria-label="查看大图：城市介绍跨页">
+                <img src="./assets/design/america-cities-thumb.jpg" width="1080" height="680" loading="lazy" decoding="async" alt="城市介绍跨页">
+              </a>
+            </figure>
+          </div>
+        </section>
+
+        <section class="design-group" id="germany-book" aria-label="当智造遇见德国">
+          <div class="book-grid book-grid--paired">
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/germany-cover.jpg" target="_blank" rel="noopener" aria-label="查看大图：德国手册封面">
+                <img src="./assets/design/germany-cover-thumb.jpg" width="888" height="1080" loading="lazy" decoding="async" alt="德国手册封面">
+              </a>
+            </figure>
+            <figure class="design-piece">
+              <a class="design-image" href="./assets/design/germany-munich.jpg" target="_blank" rel="noopener" aria-label="查看大图：德国手册慕尼黑内页">
+                <img src="./assets/design/germany-munich-thumb.jpg" width="1080" height="803" loading="lazy" decoding="async" alt="德国手册慕尼黑内页">
+              </a>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-inner services-layout">
+        <div class="services-heading reveal"><div><div class="section-kicker">(Services)</div><h2>What I Do</h2></div><p>[A short line about the work you offer, the problems you solve, or the areas you care about.]</p></div>
+        <div class="service-list reveal">
+          <div class="service-item"><span class="service-number">01</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">02</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">03</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">04</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">05</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">06</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">07</span><span>[Area of expertise]</span></div>
+          <div class="service-item"><span class="service-number">08</span><span>[Area of expertise]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-inner">
+        <div class="about-top">
+          <h2 class="about-title reveal">Who am I</h2>
+          <div class="about-copy reveal">
+            <p class="lead">[A clear one or two sentence statement about the value you bring.]</p>
+            <p>[Add a little more about how you work, what you care about, and the details that make your approach yours.]</p>
+          </div>
+        </div>
+        <div class="about-bottom reveal">
+          <div class="stats">
+            <div class="stat"><strong>[X]+</strong><span>Years of experience</span></div>
+            <div class="stat"><strong>[XX]+</strong><span>Projects completed</span></div>
+            <div class="stat"><strong>[XX]+</strong><span>Teams / clients</span></div>
+          </div>
+          <a class="cv-link" href="#footer-contact">Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-inner contact-card reveal">
+        <div><div class="section-kicker">(Contact)</div><h2>Ready to bring your idea to life?</h2><p>[A short invitation to get in touch.]</p></div>
+        <a class="contact-button" href="#footer-contact">Let’s talk</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><a class="footer-name" href="#home" lang="zh-CN">张文涵</a><p class="footer-tagline">[A short phrase that sums up your work.]</p></div>
+      <div class="footer-links">
+        <div class="footer-group"><span class="label">Pages</span><a href="#home">Home</a><a href="#about">About</a><a href="#work" lang="zh-CN">平面设计作品</a><a href="#contact">Contact</a></div>
+        <div class="footer-group"><span class="label">Socials</span><a href="#contact">[LinkedIn]</a><a href="#contact">[Instagram]</a><a href="#contact">[Other link]</a></div>
+      </div>
+      <div class="footer-group"><span class="label">Contact</span><a id="footer-contact" href="#footer-contact">[your-email]</a><span lang="zh-CN">北京</span></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> <span lang="zh-CN">张文涵</span></span><span>Portfolio / Resume</span><a href="https://raghavdesignz.framer.website/" target="_blank" rel="noreferrer">Designed by Raghav</a></div>
+  </footer>
+
+  <script>
+    const menuButton=document.querySelector('.menu-button');
+    const menuPanel=document.querySelector('#menu-panel');
+    const menuLabel=document.querySelector('.menu-label');
+    const setMenu=(open)=>{menuButton.setAttribute('aria-expanded',String(open));menuPanel.setAttribute('aria-hidden',String(!open));menuPanel.classList.toggle('open',open);document.body.classList.toggle('menu-open',open);menuLabel.textContent=open?'Close':'Menu'};
+    menuButton.addEventListener('click',()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true'));
+    menuPanel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});
+    const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+    const beijingClock = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    });
+    const updateClock = () => {
+      const value = beijingClock.format(new Date());
+      document.querySelector('#local-clock').textContent = value;
+      document.querySelector('#menu-clock').textContent = value;
+    };
+    updateClock();setInterval(updateClock,60000);
+    document.querySelector('#year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
